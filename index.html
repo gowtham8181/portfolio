@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gowtham - Digital Marketing & Web Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* Base Variables & Reset */
+        :root {
+            --primary-color: #6110f5; /* Matched to your vibrant purple image */
+            --bg-light: #ffffff; 
+            --text-dark: #333;
+            --text-muted: #666;
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: #ffffff; 
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            color: #111;
+        }
+
+        .subsection-title {
+            text-align: center;
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            margin-bottom: 40px;
+        }
+
+        /* Navigation */
+        .header {
+            position: sticky;
+            top: 0;
+            background: #ffffff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            z-index: 1000;
+            padding: 15px 0;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            text-decoration: none;
+            color: #111;
+        }
+
+        .nav-list {
+            list-style: none;
+            display: flex;
+            gap: 25px;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-link:hover {
+            color: var(--primary-color);
+        }
+
+        .mobile-menu-toggle {
+            display: none; 
+            background: none;
+            border: none;
+            cursor: pointer;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .mobile-menu-toggle span {
+            width: 25px;
+            height: 3px;
+            background-color: #333;
+            transition: 0.3s;
+        }
+
+        /* Hero Section */
+        .home-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+            min-height: 75vh;
+        }
+
+        .home-text {
+            flex: 1;
+        }
+
+        .home-text h1 {
+            font-size: 3.5rem;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            color: #111;
+        }
+
+        .highlight {
+            color: var(--primary-color);
+        }
+
+        .intro-text {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            margin-bottom: 30px;
+            max-width: 500px;
+        }
+
+        .home-photo {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+        }
+
+        .profile-circle {
+            width: 100%;
+            max-width: 400px;
+            aspect-ratio: 1 / 1;
+            border-radius: 50%;
+            overflow: hidden;
+            background-color: #ffffff; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .profile-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Grids */
+        .services-grid, .work-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        /* Cards */
+        .service-card, .seo-card, .work-card-text-only {
+            background: #ffffff;
+            padding: 35px 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border: 1px solid #eaeaea;
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        .service-card:hover, .seo-card:hover, .work-card-text-only:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        /* EXACT DESIGN FROM YOUR IMAGE (Icon Blocks) */
+        .service-icon, .work-icon {
+            font-size: 1.5rem;
+            color: #ffffff; /* White icon */
+            background-color: var(--primary-color); /* Vibrant purple background */
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 55px;
+            height: 55px;
+            border-radius: 14px; /* Rounded square shape */
+            margin-bottom: 25px;
+            box-shadow: 0 8px 20px rgba(97, 16, 245, 0.25); /* Subtle purple glow */
+        }
+
+        /* Card Typography matched to image */
+        .service-card h3, .seo-card h3, .work-card-text-only h3 {
+            margin-bottom: 8px;
+            color: #2b3945; /* Dark slate-blue text */
+            font-size: 1.4rem;
+        }
+
+        .service-card p, .seo-card p, .work-card-text-only p {
+            color: #6b7280; /* Smooth grey text */
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        /* EXACT DESIGN FROM YOUR IMAGE (Pill Button) */
+        .visit-link {
+            display: inline-flex;
+            align-items: center;
+            margin-top: 20px;
+            color: #6e4bf2; /* Light vibrant purple text */
+            background-color: #f0edfa; /* Very light purple background */
+            padding: 10px 20px;
+            border-radius: 30px; /* Pill shape */
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: background-color 0.3s ease;
+        }
+
+        .visit-link i {
+            margin-left: 8px; /* Spaces the arrow from the text */
+        }
+
+        .visit-link:hover {
+            background-color: #e4dff4; /* Slightly darker on hover */
+        }
+
+        .seo-metric {
+            margin-top: 20px;
+            font-weight: bold;
+            color: #111;
+            background: #ffffff;
+            padding: 8px 15px;
+            border-radius: 20px;
+            display: inline-block;
+            border: 1px solid #eaeaea; 
+        }
+
+        /* About Section */
+        .about-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-text {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .about-text h3 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+
+        .about-text p {
+            margin-bottom: 15px;
+            color: var(--text-muted);
+        }
+
+        .about-stats {
+            flex: 1;
+            min-width: 300px;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .stat-card {
+            background: #ffffff;
+            padding: 25px 20px;
+            border-radius: 12px;
+            text-align: center;
+            border: 1px solid #eaeaea;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03); 
+        }
+
+        .stat-card h4 {
+            font-size: 2.2rem;
+            color: #111;
+            margin-bottom: 5px;
+        }
+
+        /* Contact Form */
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border: 1px solid #eaeaea;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-family: inherit;
+        }
+
+        /* MAIN BUTTONS */
+        .connect-btn, .submit-btn {
+            display: inline-block;
+            text-decoration: none;
+            padding: 16px 45px;
+            font-size: 18px;
+            font-weight: 600;
+            color: #ffffff;
+            border: none;
+            cursor: pointer;
+            border-radius: 50px;
+            background: linear-gradient(135deg, #8a2be2, #4b00ff);
+            box-shadow: 0 8px 18px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+            margin-top: 15px;
+            width: auto;
+        }
+
+        .submit-btn {
+            width: 100%; 
+        }
+
+        .connect-btn:hover, .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.25);
+            opacity: 0.95;
+        }
+
+        /* TABLET & MOBILE RESPONSIVENESS */
+        @media (max-width: 992px) {
+            .home-text h1 { font-size: 2.8rem; }
+            .section { padding: 60px 0; }
+        }
+
+        @media (max-width: 768px) {
+            .mobile-menu-toggle { display: flex; }
+            .nav-list {
+                display: none; 
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: #ffffff;
+                padding: 20px;
+                box-shadow: 0 10px 10px rgba(0,0,0,0.05);
+                border-top: 1px solid #eaeaea;
+                text-align: center;
+            }
+            .home-container {
+                flex-direction: column-reverse; 
+                text-align: center;
+                padding-top: 20px;
+            }
+            .intro-text { margin: 0 auto 30px auto; }
+            .profile-circle { max-width: 280px; }
+            .section-title { font-size: 2rem; }
+            .contact-form { padding: 25px; }
+        }
+
+        @media (max-width: 480px) {
+            .about-stats { grid-template-columns: 1fr; }
+            .services-grid, .work-grid { grid-template-columns: 1fr; }
+            .home-text h1 { font-size: 2.2rem; }
+        }
+
+        /* Glassmorphism Effect */
+.service-card,
+.work-card-text-only,
+.stat-card{
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border:1px solid rgba(255,255,255,0.2);
+    border-radius:14px;
+    box-shadow:0 8px 30px rgba(0,0,0,0.1);
+    transition:all 0.3s ease;
+}
+
+.service-card:hover,
+.work-card-text-only:hover{
+    transform:translateY(-8px);
+    box-shadow:0 15px 40px rgba(0,0,0,0.15);
+}
+.fade-in-up{
+opacity:0;
+transform:translateY(40px);
+transition:all 0.8s ease;
+}
+
+.fade-in-up.show{
+opacity:1;
+transform:translateY(0);
+}
+.header{
+position:sticky;
+top:0;
+background:white;
+z-index:999;
+box-shadow:0 4px 15px rgba(0,0,0,0.05);
+}
+html{
+scroll-behavior:smooth;
+}
+    </style>
+</head>
+
+<body>
+    <header class="header">
+        <div class="container header-container">
+            <a href="#" class="logo">Gowtham</a>
+            <nav class="nav">
+                <ul class="nav-list">
+                    <li><a href="#home" class="nav-link">Home</a></li>
+                    <li><a href="#services" class="nav-link">Services</a></li>
+                    <li><a href="#about" class="nav-link">About</a></li>
+                    <li><a href="#contact" class="nav-link">Contact</a></li>
+                </ul>
+                <button class="mobile-menu-toggle" aria-label="Toggle menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section id="home" class="section home-section">
+            <div class="container home-container">
+                <div class="home-text">
+                    <h1>Hi, I'm <span class="highlight">Gowtham</span></h1>
+                    <p class="intro-text">I build high-converting web experiences and execute data-driven marketing strategies. Focused on scaling your business through cutting-edge SEO, targeted Ads, and seamless Automation.</p>
+                    
+                    <div style="display: flex; gap: 15px; flex-wrap: wrap; margin-top: 10px;">
+                        <a href="#contact" class="connect-btn">Get In Touch</a>
+                        <a href="#about" class="connect-btn" style="background: transparent; color: var(--primary-color); border: 2px solid var(--primary-color); box-shadow: none;">Know More</a>
+                    </div>
+                </div>
+                
+                <div class="home-photo">
+                    <div class="profile-circle">
+                        <img src="gowtham.png" alt="Profile Photo" class="profile-img">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="section about-section">
+            <div class="container">
+                <h2 class="section-title">About Me</h2>
+                
+                <div class="about-content">
+                    <div class="about-text">
+                        <h3>Hi, I'm Gowtham.</h3>
+                        <p>I am a BCA graduate and a dedicated digital growth expert based in Theni. With a strong technical foundation, I bridge the gap between custom <strong>website development</strong> and high-performance marketing strategies.</p>
+                        <p>I partner directly with e-commerce brands and local businesses to scale their online presence. My core expertise lies in executing the best <strong>SEO strategies (On-Page, Off-Page, Technical SEO, and deep SEO Audits)</strong>, alongside managing <strong>Meta Ads campaigns</strong> engineered to deliver a highly profitable ROI for my clients.</p>
+                        <p>Beyond building digital solutions, I am also a passionate Digital Marketing Trainer. Through initiatives like the Tamil Nadu government's <strong>Naan Mudhalvan Project</strong> and <strong>5am Tech Solution</strong>, I have proudly trained and mentored over <strong>500+ students</strong>, equipping them with the practical skills needed to thrive in the digital landscape.</p>
+                        <a href="#contact" class="connect-btn">Let's Connect</a>
+                    </div>
+                    
+                    <div class="about-stats">
+                        <div class="stat-card">
+                            <h4>500+</h4>
+                            <p>Students Trained</p>
+                        </div>
+                        <div class="stat-card">
+                            <h4><i class="fa-solid fa-briefcase"></i></h4>
+                            <p>Freelance Expert</p>
+                        </div>
+                        <div class="stat-card">
+                            <h4><i class="fa-solid fa-bullseye"></i></h4>
+                            <p>High ROI Meta Ads</p>
+                        </div>
+                        <div class="stat-card">
+                            <h4><i class="fa-solid fa-magnifying-glass-chart"></i></h4>
+                            <p>SEO Specialist</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="services" class="section services-section">
+            <div class="container">
+                <h2 class="section-title">My Services</h2>
+                <p class="subsection-title">End-to-end solutions to establish your brand and accelerate sales.</p>
+                
+                <div class="services-grid">
+                    <div class="service-card">
+                        <div class="service-icon"><i class="fa-solid fa-laptop-code"></i></div>
+                        <h3>Web Development</h3>
+                        <p>High-performance, responsive, and visually stunning websites built with clean code to ensure a seamless user experience.</p>
+                    </div>
+
+                    <div class="service-card">
+                        <div class="service-icon"><i class="fa-solid fa-magnifying-glass-chart"></i></div>
+                        <h3>Complete SEO</h3>
+                        <p>Dominate search rankings with deep <strong>SEO Audits</strong>, targeted <strong>On-Page</strong>, authoritative <strong>Off-Page</strong>, and flawless <strong>Technical SEO</strong>.</p>
+                    </div>
+
+                    <div class="service-card">
+                        <div class="service-icon"><i class="fa-brands fa-meta"></i></div>
+                        <h3>Meta Ads</h3>
+                        <p>Highly targeted Facebook and Instagram advertising campaigns engineered to drive engagement, generate leads, and boost ROI.</p>
+                    </div>
+
+                    <div class="service-card">
+                        <div class="service-icon"><i class="fa-brands fa-google"></i></div>
+                        <h3>Google Ads</h3>
+                        <p>Strategic PPC & SEM campaigns that position your brand at the very top of search results exactly when customers are looking for you.</p>
+                    </div>
+
+                    <div class="service-card">
+                        <div class="service-icon"><i class="fa-solid fa-users-gear"></i></div>
+                        <h3>CRM Integration</h3>
+                        <p>Setup and management of robust Customer Relationship Management systems to organize leads, track sales, and nurture clients.</p>
+                    </div>
+
+                    <div class="service-card">
+                        <div class="service-icon"><i class="fa-brands fa-whatsapp"></i></div>
+                        <h3>WhatsApp Automation</h3>
+                        <p>Scale your customer support and sales with 24/7 automated workflows and intelligent chatbots on the world's top messaging app.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        
+
+        <section id="work" class="section work-section">
+            <div class="container">
+                <h2 class="section-title">Featured Work</h2>
+                
+                <h3 class="subsection-title">E-Commerce & Agency Builds</h3>
+                <div class="work-grid">
+                    <a href="https://www.lovelymobiles.in/" target="_blank" class="work-card-text-only">
+                        <div class="work-content">
+                            <div class="work-icon"><i class="fa-solid fa-mobile-screen-button"></i></div>
+                            <h3>Lovely Mobiles</h3>
+                            <p>Electronics & Mobile Store</p>
+                            <span class="visit-link">Visit Website <i class="fa-solid fa-arrow-right-long"></i></span>
+                        </div>
+                    </a>
+
+                    <a href="https://www.zenmedia1.com/" target="_blank" class="work-card-text-only">
+                        <div class="work-content">
+                            <div class="work-icon"><i class="fa-solid fa-bullhorn"></i></div>
+                            <h3>Zen Media</h3>
+                            <p>Digital Media Agency</p>
+                            <span class="visit-link">Visit Website <i class="fa-solid fa-arrow-right-long"></i></span>
+                        </div>
+                    </a>
+
+                    <a href="https://www.sunnbags.in/" target="_blank" class="work-card-text-only">
+                        <div class="work-content">
+                            <div class="work-icon"><i class="fa-solid fa-bag-shopping"></i></div>
+                            <h3>Sunn Bags</h3>
+                            <p>E-commerce Bag Store</p>
+                            <span class="visit-link">Visit Website <i class="fa-solid fa-arrow-right-long"></i></span>
+                        </div>
+                    </a>
+
+                    <a href="https://fonezonepudukkottai.in/" target="_blank" class="work-card-text-only">
+                        <div class="work-content">
+                            <div class="work-icon"><i class="fa-solid fa-mobile-screen"></i></div>
+                            <h3>Fonezone</h3>
+                            <p>Mobile & Accessories Store</p>
+                            <span class="visit-link">Visit Website <i class="fa-solid fa-arrow-right-long"></i></span>
+                        </div>
+                    </a>
+
+                    <a href="https://www.nilastreat.in/" target="_blank" class="work-card-text-only">
+                        <div class="work-content">
+                            <div class="work-icon"><i class="fa-solid fa-cake-candles"></i></div>
+                            <h3>Nila's Treat</h3>
+                            <p>Premium Cake Shop</p>
+                            <span class="visit-link">Visit Website <i class="fa-solid fa-arrow-right-long"></i></span>
+                        </div>
+                    </a>
+                </div>
+
+                <h3 class="subsection-title" style="margin-top: 50px;">SEO & Performance Results</h3>
+                <div class="work-grid">
+                    <div class="work-card-text-only seo-card">
+                        <div class="work-content">
+                            <div class="work-icon"><i class="fa-solid fa-arrow-trend-up"></i></div>
+                            <h3>Organic Growth</h3>
+                            <p>Proven strategies to significantly increase organic traffic and brand visibility.</p>
+                            <div class="seo-metric"><span>📈 Traffic Growth</span></div>
+                        </div>
+                    </div>
+
+                    <div class="work-card-text-only seo-card">
+                        <div class="work-content">
+                            <div class="work-icon"><i class="fa-solid fa-trophy"></i></div>
+                            <h3>Keyword Dominance</h3>
+                            <p>Achieved top Google Rankings for highly competitive local industry keywords.</p>
+                            <div class="seo-metric"><span>🏆 Page 1 Rankings</span></div>
+                        </div>
+                    </div>
+
+                    <div class="work-card-text-only seo-card">
+                        <div class="work-content">
+                            <div class="work-icon"><i class="fa-solid fa-bolt"></i></div>
+                            <h3>Speed Optimization</h3>
+                            <p>Drastically reduced page load times to improve user retention and core web vitals.</p>
+                            <div class="seo-metric"><span>⚡ Lightning Fast Loads</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <h3 class="subsection-title" style="margin-top: 50px;">Meta Ads & Digital Growth</h3>
+                <div class="work-grid">
+                    <div class="work-card-text-only seo-card">
+                        <div class="work-content">
+                            <div class="work-icon"><i class="fa-solid fa-users-viewfinder"></i></div>
+                            <h3>Lead Generation</h3>
+                            <p>Driving high-intent, targeted traffic that consistently converts into valuable leads and inquiries.</p>
+                            <div class="seo-metric"><span>👥 High-Quality Leads</span></div>
+                        </div>
+                    </div>
+
+                    <div class="work-card-text-only seo-card">
+                        <div class="work-content">
+                            <div class="work-icon"><i class="fa-solid fa-cart-shopping"></i></div>
+                            <h3>Sales Explosion</h3>
+                            <p>Scaling e-commerce and retail revenue with compelling ad creatives and smart retargeting strategies.</p>
+                            <div class="seo-metric"><span>💰 Increased Revenue</span></div>
+                        </div>
+                    </div>
+
+                    <div class="work-card-text-only seo-card">
+                        <div class="work-content">
+                            <div class="work-icon"><i class="fa-solid fa-bullseye"></i></div>
+                            <h3>Maximized ROI</h3>
+                            <p>Optimizing every advertising dollar spent to deliver the highest possible Return on Ad Spend (ROAS).</p>
+                            <div class="seo-metric"><span>🎯 Highly Profitable Ads</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="section contact-section">
+            <div class="container">
+                <h2 class="section-title">Let's Build Something Great</h2>
+                <p class="subsection-title">Ready to scale your business? Send me a message and let's discuss your project.</p>
+                
+                <form class="contact-form" id="contactForm" action="https://formsubmit.co/gowthamsubash63@gmail.com" method="POST">
+                    
+                    <input type="hidden" name="_subject" value="New Portfolio Inquiry!">
+                    <input type="hidden" name="_captcha" value="false">
+                    
+                    <div class="form-group">
+                        <label for="name">Name</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message Details</label>
+                        <textarea id="message" name="message" rows="5" placeholder="Tell me about your project needs..." required></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">Send Message</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        document.querySelector('.mobile-menu-toggle').addEventListener('click', function() {
+            document.querySelector('.nav-list').classList.toggle('active');
+        });
+        const observer = new IntersectionObserver(entries=>{
+entries.forEach(entry=>{
+if(entry.isIntersecting){
+entry.target.classList.add("show");
+}
+});
+});
+
+document.querySelectorAll(".fade-in-up").forEach(el=>{
+observer.observe(el);
+});
+    </script>
+</body>
+</html>
